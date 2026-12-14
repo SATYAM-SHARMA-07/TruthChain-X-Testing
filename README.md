@@ -1,222 +1,200 @@
-# 🛡️ TruthChain-X
+# TruthChain-X Testing
 
-> **A Decentralized AI-Powered Fake News Verification Platform built using Ethereum, Solidity, IPFS, and Artificial Intelligence.**
+Smart contract, test suite, and scripts for **TruthChain-X**, a blockchain-based fake news verification and credibility scoring platform built on Ethereum.
 
-<p align="center">
+Main project: [TruthChain-X](https://github.com/SATYAM-SHARMA-07/TruthChain-X)
 
 ![Solidity](https://img.shields.io/badge/Solidity-0.8.24-363636?style=for-the-badge&logo=solidity)
-![Ethereum](https://img.shields.io/badge/Ethereum-Blockchain-3C3C3D?style=for-the-badge&logo=ethereum)
-![IPFS](https://img.shields.io/badge/IPFS-Decentralized-65C2CB?style=for-the-badge&logo=ipfs)
-![Hardhat](https://img.shields.io/badge/Hardhat-Framework-F7DF1E?style=for-the-badge)
-![React](https://img.shields.io/badge/React-Frontend-61DAFB?style=for-the-badge&logo=react)
-![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
-
-</p>
+![Hardhat](https://img.shields.io/badge/Hardhat-2.x-FFF100?style=for-the-badge)
+![Tests](https://img.shields.io/badge/Tests-36%20passing-brightgreen?style=for-the-badge)
 
 ---
 
-# 📖 Overview
+## Contents
 
-TruthChain-X is a decentralized fake news verification platform that combines the security of blockchain with the intelligence of AI to create a transparent and tamper-proof news verification ecosystem.
-
-Instead of relying on centralized organizations, TruthChain-X enables publishers, fact checkers, domain experts, and AI models to collaboratively verify news articles. Every verification step is permanently recorded on the Ethereum blockchain, ensuring transparency, accountability, and trust.
-
-The platform stores supporting evidence using IPFS while smart contracts manage verification workflows, reputation tracking, trust score calculation, community voting, and reward distribution.
-
----
-
-# ✨ Features
-
-- 📰 Decentralized News Submission
-- 🌐 IPFS-based Evidence Storage
-- 👥 Community Voting
-- 🧑‍⚖️ Expert Verification
-- 🤖 AI-assisted Verification
-- 📊 Dynamic Trust Score Calculation
-- 🏆 Reputation Management
-- 💰 Verifier Reward System
-- 📢 Appeal Handling
-- 🔒 Role-Based Access Control
-- 📈 Publisher Analytics
-- ⛓ Immutable Blockchain Records
+| File | Description |
+| :--- | :--- |
+| `TruthChain.sol` | Main smart contract |
+| `TruthChain.test.js` | 36 test cases written with Mocha and Chai |
+| `deploy.js` | Deploys the contract |
+| `interact.js` | Runs a full verification cycle on a local network |
 
 ---
 
-# 🚀 Technology Stack
+## Getting Started
 
-| Category | Technology |
-|-----------|------------|
-| Smart Contracts | Solidity |
-| Blockchain | Ethereum |
-| IDE | Remix IDE |
-| Development Framework | Hardhat |
-| Frontend | React.js |
-| Storage | IPFS |
-| Wallet | MetaMask |
-| Testing | Mocha & Chai |
-| Security Analysis | Slither |
-| Coverage | Solidity Coverage |
-| Gas Analysis | Hardhat Gas Reporter |
+### Prerequisites
 
----
+- Node.js and npm
+- Git
 
-# ⚙️ Working
+### 1. Clone and install
 
-The workflow of TruthChain-X follows these steps:
+```bash
+git clone <this-repository-url>
+cd TruthChain-X-Testing
+npm init -y
+npm install --save-dev hardhat@2.30.0 @nomicfoundation/hardhat-toolbox@6.1.2
+```
 
-1. Publisher registers on the platform.
-2. Publisher submits a news article.
-3. Evidence is uploaded using IPFS.
-4. Community Fact Checkers vote on the news.
-5. Domain Experts review the article.
-6. AI provides a confidence score.
-7. Smart contract calculates the Trust Score.
-8. Publisher reputation is updated.
-9. News is marked as Verified or Rejected.
-10. Appeals can be raised if necessary.
+### 2. Arrange the files for Hardhat
 
----
+```bash
+mkdir -p contracts test scripts
+cp TruthChain.sol contracts/
+cp TruthChain.test.js test/
+cp deploy.js interact.js scripts/
+```
 
-# 🔑 Smart Contract Features
+### 3. Add the configuration files
 
-### User Registration
+`hardhat.config.js`
 
-- Publisher Registration
-- Fact Checker Registration
-- Expert Registration
+```js
+require("@nomicfoundation/hardhat-toolbox");
 
-### News Management
+module.exports = {
+  solidity: {
+    version: "0.8.24",
+    settings: { optimizer: { enabled: true, runs: 200 } },
+  },
+  gasReporter: { enabled: true },
+};
+```
 
-- Submit News
-- Upload Evidence
-- Retrieve News
-- View Evidence
+`.solcover.js` (needed for coverage, to avoid a "stack too deep" compile error)
 
-### Community Verification
+```js
+module.exports = { configureYulOptimizer: true };
+```
 
-- Community Voting
-- Weighted Voting
-- Duplicate Vote Prevention
-- Voting Deadline
+### 4. Run the tests
 
-### Expert Review
+```bash
+npx hardhat test
+npx hardhat coverage
+```
 
-- Expert Authentication
-- Domain Verification
-- Confidence-based Reviews
+### 5. Deploy and interact
 
-### AI Verification
+Start a local node and keep it running:
 
-- AI Confidence Score
-- AI Review Stage
+```bash
+npx hardhat node
+```
 
-### Trust Score Engine
+In a second terminal:
 
-The final trust score is computed using:
+```bash
+npx hardhat run scripts/deploy.js --network localhost
+npx hardhat run scripts/interact.js --network localhost
+```
 
-- Community Voting
-- Expert Confidence
-- AI Confidence
-- Publisher Reputation
-
-### Reputation System
-
-- Reputation Score
-- Verified News Count
-- Fake News Count
-- Voting Statistics
-- Appeal History
-
-### Appeal System
-
-- Appeal Submission
-- Appeal Resolution
-
-### Reward System
-
-- Reward Distribution
-- Verifier Incentives
+`interact.js` uses the address `0x5FbDB2315678afecb367f032d93F642f64180aa3`, which is the first deployment on a fresh Hardhat node. If your address differs, update `CONTRACT_ADDRESS` in the script.
 
 ---
 
-# 🔐 Security Features
+## Test Results
 
-- Custom Solidity Errors
-- Role-Based Access Control
-- Duplicate Submission Detection
-- Duplicate Voting Prevention
-- Immutable Records
-- Reputation Tracking
-- Event Logging
-- Timestamp Validation
-- Trust Score Validation
+| Test Group | Tests |
+| :--- | :---: |
+| Deployment | 2 |
+| User Registration | 6 |
+| News Submission | 3 |
+| Evidence Upload | 2 |
+| Community Voting | 4 |
+| Expert Review | 1 |
+| AI Verification | 2 |
+| Trust Score | 2 |
+| Final Verification | 1 |
+| Appeals | 2 |
+| Reward System | 2 |
+| Analytics | 2 |
+| View Functions | 4 |
+| Propagation Risk | 1 |
+| Security Checks | 2 |
+| **Total (all passing)** | **36** |
 
----
+### Coverage
 
-# 🧪 Testing
-
-The smart contract was thoroughly tested using modern blockchain development tools.
-
-### Testing Frameworks
-
-- Mocha
-- Chai
-- Hardhat
-
-### Static Analysis
-
-- Slither
-
-### Code Coverage
-
-- Solidity Coverage
-
-### Gas Optimization
-
-- Hardhat Gas Reporter
+| Statements | Branches | Functions | Lines |
+| :---: | :---: | :---: | :---: |
+| 82.35% | 56.90% | 88.24% | 81.42% |
 
 ---
 
-# 📊 Testing Results
+## How the Contract Works
 
-- ✅ 36 Test Cases Passed
-- ✅ 82.35% Statement Coverage
-- ✅ 88.24% Function Coverage
-- ✅ 81.42% Line Coverage
-- ✅ No Critical Security Issues
+### Roles
+
+| Role | Starting Reputation | Main Actions |
+| :--- | :---: | :--- |
+| Publisher | 50 | Submit news, upload evidence, create appeals |
+| Fact Checker | 60 | Vote on news |
+| Expert | 75 | Vote, and review news in their own domain |
+| Owner | — | Submit AI results, finalize, resolve appeals, grant rewards |
+
+### Verification Flow
+
+1. A publisher submits a title, IPFS hash, and category.
+2. Fact checkers and experts vote within 3 days.
+3. An expert from the matching domain submits a review.
+4. The owner submits the AI confidence score.
+5. The owner finalizes the result, which calculates the Trust Score and updates the publisher's reputation.
+
+### Trust Score
+
+```text
+Trust Score = (Community × 30 + Expert × 30 + Reputation × 20 + AI × 20) / 100
+```
+
+- **Community:** weighted share of positive votes (50 if there are no votes)
+- **Expert:** average expert confidence (50 if there are no reviews)
+- **Reputation:** publisher's current reputation
+- **AI:** AI confidence score (0 if not submitted)
+
+A score of **70 or higher** marks the news as Verified (reputation +2). A lower score marks it as Rejected (reputation −3).
+
+### Vote Weight
+
+| Voter | Weight |
+| :--- | :--- |
+| Expert | `6 + reputation / 20` |
+| Fact Checker | `4 + reputation / 25` |
+
+### Confidence Labels
+
+| Score | Label |
+| :---: | :--- |
+| 90–100 | Highly Trustworthy |
+| 75–89 | Trustworthy |
+| 60–74 | Uncertain |
+| 40–59 | Suspicious |
+| Below 40 | Fake |
+
+### Category and Domain Values
+
+| Name | `NewsCategory` | `ExpertDomain` |
+| :--- | :---: | :---: |
+| Politics | 0 | 1 |
+| Health | 1 | 2 |
+| Finance | 2 | 3 |
+| Technology | 3 | 4 |
+| Sports | 4 | 5 |
+| Education | 5 | 6 |
+| Environment | 6 | 7 |
+| Crime | 7 | 8 |
+| Entertainment | 8 | 9 |
+
+### Other Rules
+
+- A publisher must wait 30 minutes between submissions.
+- Duplicate news is rejected using a Keccak-256 hash of the title, IPFS hash, and publisher address.
+- Each user can vote only once per article.
 
 ---
 
-# 🌟 Highlights
+## Authors
 
-- Ethereum Smart Contracts
-- Decentralized Verification Workflow
-- AI-assisted News Validation
-- Reputation-based Trust Model
-- Community Participation
-- Expert Review Mechanism
-- Immutable Blockchain Storage
-- IPFS Evidence Management
-- Secure Access Control
-- Transparent Verification Process
-
----
-
-# 📈 Future Scope
-
-- DAO Governance
-- Cross-chain Deployment
-- Zero-Knowledge Proof Integration
-- Mobile Application
-- Machine Learning-based Fake News Detection
-- Decentralized Identity (DID)
-- Multi-language Support
-- Real-time News Monitoring
-
-
-# 👨‍💻 Developer
-
-## Satyam Sharma
-## Arshika Singh
-
-
+- **Satyam Sharma**
+- **Arshika Singh**
